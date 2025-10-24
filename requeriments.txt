@@ -1,0 +1,9 @@
+# 核心 Web 框架 (已知的精确版本)
+Django==5.2.7
+
+# 可选的常用库
+# Pillow 用于图片处理
+# Pillow>=10.0.0
+
+# python-decouple 用于环境变量管理
+# python-decouple>=3.8

@@ -1,0 +1,215 @@
+/* static/css/style.css - 最终稳定版：美观且高效 (包含头部标题水平居中) */
+
+/* --- 0. 全局变量和重置 --- */
+:root {
+    --primary-color: #007bff; /* 蓝色 */
+    --success-color: #28a745; /* 绿色 */
+    --danger-color: #dc3545; /* 红色 */
+    --ginkgo-yellow: #ffc107; /* 银杏黄 */
+    --border-color: #dee2e6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+
+    /* 全局文字：白色加粗 */
+    color: #ffffff;
+    font-weight: 700;
+
+    /* 背景图片设置 */
+    background-image: url('../images/row-yellow-ginkgo-tree-autumn-autumn-park-tokyo-japan.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- 1. 背景蒙版样式 (60% 黑色) ---
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}*/
+
+/* --- 2. 页面主要容器和居中 (Main) --- */
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+    min-height: 100vh;
+}
+
+/* --- 3. 头部导航 (Header) --- */
+header {
+    background-color: transparent; /* 透明背景 */
+    color: white;
+    padding: 18px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 10;
+}
+
+.header-content {
+    max-width: 960px;
+    margin: 0 auto;
+
+    /* 关键修正：改为居中堆叠布局 */
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center;
+    flex-direction: column; /* 垂直堆叠：标题在上，导航在下 */
+
+    padding: 0 20px;
+}
+
+header h1 {
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    text-align: center; /* 确保标题文本居中 */
+    margin: 0 0 10px 0; /* 底部留出空间给导航 */
+}
+
+header nav a {
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    text-decoration: none;
+    margin: 0 10px; /* 调整导航链接间距 */
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* --- 4. 卡片容器 (登录/表单) --- */
+.card {
+    /* 已将 background: rgba(0, 123, 255, 0.9); 替换为透明黄色 */
+    background: rgba(255, 193, 7, 0.9); /* 基于 --ginkgo-yellow 的 RGB(255, 193, 7)，透明度 0.9 */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    text-align: left; /* 卡片内部表单元素左对齐 */
+    margin: 20px auto;
+    width: 100%;
+    max-width: 450px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+h2 {
+    color: #ffffff;
+    border-bottom: 1px solid var(--ginkgo-yellow);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    text-align: center; /* 确保卡片内的“登录”标题居中 */
+}
+
+/* --- 5. 表单元素 --- */
+form p {
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+input[type="text"],
+input[type="password"],
+textarea,
+.form-control {
+    background-color: #ffffff;
+    color: #343a40;
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-weight: normal;
+}
+input:focus,
+textarea:focus {
+    border-color: var(--ginkgo-yellow);
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.6);
+    outline: none;
+}
+
+/* --- 6. 按钮样式 (绿色) --- */
+button[type="submit"],
+a.button-primary {
+    background-color: var(--success-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    text-decoration: none;
+    display: block;
+    margin: 25px auto 0 auto; /* 按钮水平居中 */
+    transition: background-color 0.2s;
+}
+button[type="submit"]:hover,
+a.button-primary:hover {
+    background-color: #1e7e34;
+}
+
+/* --- 7. 链接样式 --- */
+a {
+    color: #ffffff;
+    text-decoration: none;
+}
+.card p a {
+    color: #ff4757 !important; /* 强制红色 */
+    text-decoration: underline;
+    font-weight: 700;
+}
+.card p a:hover {
+    color: #eb3b5a !important;
+}
+.card > p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* --- 8. 消息提醒（登录错误） --- */
+.message-error {
+    color: #842029;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: left;
+}
+
+/* --- 9. 页脚 --- */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    padding: 10px 0;
+    z-index: 100;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: 700;
+}

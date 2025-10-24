@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>欢迎回来, {{ user.username }}！</h2>
+    <hr>
+
+    <h3>我的时间记录</h3>
+<!--<hr>-->
+<!--<hr>-->
+<hr>
+<br>
+<p><a href="{% url 'tracker:entry_create' %}" class="button-primary">添加新记录</a></p>
+
+    {% if has_entries %}
+        <table>
+            <thead>
+                <tr>
+                    <th>项目名称</th>
+                    <th>描述</th>
+                    <th>开始时间</th>
+                    <th>结束时间</th>
+                    <th>时长</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in entries %}
+                    <tr>
+                        <td>{{ entry.project_name }}</td>
+                        <td>{{ entry.description|truncatechars:50 }}</td>
+                        <td>{{ entry.start_time }}</td>
+                        <td>{% if entry.end_time %}{{ entry.end_time }}{% else %}进行中...{% endif %}</td>
+                        <td>{{ entry.duration }}</td>
+                        <td>
+                            <a href="#">编辑</a> | 
+                            <a href="#">删除</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+    <hr>
+        <p>您还没有任何时间记录。是时候开始记录您的工作了！</p>
+    {% endif %}
+
+{% endblock content %}

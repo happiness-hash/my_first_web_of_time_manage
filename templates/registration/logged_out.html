@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>已安全登出</h2>
+
+    <p>感谢使用！您可以<a href="{% url 'login' %}">重新登录</a>。</p>
+</div>
+{% endblock %}
